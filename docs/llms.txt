@@ -1,0 +1,24 @@
+# Flocci Calendar
+
+> Own the schedule. Keep the meeting moving.
+
+Flocci Calendar is the scheduling, live meeting room, and meeting intelligence layer of the Flocci Work Apps Suite, built by Flocci Technologies.
+
+## Key Links
+- Live App: https://calendar.flocci.in
+- Documentation: https://heyafsar.github.io/flocci-calendar/
+- Flocci Ecosystem: https://flocci.in
+- Plans & Pricing (Free to Start): https://account.flocci.in/plans
+
+## Core Capabilities
+- Five Calendar Views: Day, Week, Month, Agenda, and Timeline views with five color-coded categories, reminders, and recurrence.
+- Browser-Based Live Rooms: Launch live video/audio rooms directly from event cards; external guests join via share links with zero account or download.
+- Event-Attached Collaboration: Keep agendas, live room chat, participant presence, decisions, and action items inside the event.
+- Cross-Org Person Invitations: Invitations reach recipients across organizations while preserving attendee-owned RSVPs.
+- Two-Way Work-App References: Turn Flocci Projects issue due dates into linked focus blocks and carry meeting follow-ups forward.
+
+## Ecosystem & Intelligence
+- Sibling Products: Flocci Projects, Flocci Library, Flocci Notes, Flocci Infinity, Flocci Workspaces (Meet integration), Flocci Timesheets.
+- Flocci Graph: Emits workapps.* event and schedule continuity signals for cross-app context and search.
+- Flocci Intelligence: Analyzes meeting transcripts or text to extract summaries, decisions, action items, and risks.
+- Pricing: Free core scheduling; metered credits apply only to AI intelligence, live media, and outbound invite emails (1,000-credit founder gift + 500 free monthly credits).

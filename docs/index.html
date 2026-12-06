@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flocci Calendar | Five Views, Browser Live Rooms &amp; AI Meeting Intelligence</title>
+  <meta name="description" content="Flocci Calendar replaces disconnected calendar grids, external video links, and scattered meeting notes. Plan across five views, launch browser live rooms with guest links, and extract decisions with Flocci Intelligence.">
+  <link rel="canonical" href="https://heyafsar.github.io/flocci-calendar/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Flocci Calendar | Own the schedule. Keep the meeting moving.">
+  <meta property="og:description" content="Five calendar views, browser-based live meeting rooms with zero-account guest links, and AI meeting intelligence in one unified hub.">
+  <meta property="og:url" content="https://heyafsar.github.io/flocci-calendar/">
+  <meta property="og:image" content="https://heyafsar.github.io/flocci-calendar/cover.png">
+  <meta property="og:site_name" content="Flocci Technologies">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Flocci Calendar | Unified Scheduling &amp; Live Meeting Rooms">
+  <meta name="twitter:description" content="The Google Calendar and Calendly alternative with browser-based live rooms and AI meeting recaps.">
+  <meta name="twitter:image" content="https://heyafsar.github.io/flocci-calendar/cover.png">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "name": "Flocci Technologies",
+        "url": "https://flocci.in"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "Flocci Calendar",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web",
+        "url": "https://calendar.flocci.in",
+        "description": "Five calendar views, browser-based live meeting rooms with zero-account guest links, and AI meeting intelligence in one unified scheduling hub.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD",
+          "url": "https://account.flocci.in/plans"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Flocci Technologies",
+          "url": "https://flocci.in"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Do external guests need an account to join a Flocci Calendar meeting?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Every event can host a browser-based live room with a direct guest share link. External attendees join straight from their browser with no signup or download required."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is Flocci Calendar free to use?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Core scheduling, all five calendar views, and event management are free. Metered Flocci credits apply only to AI meeting intelligence, live meeting media, and outbound invitation emails, with a 1,000-credit founder gift and 500 free monthly credits at account.flocci.in/plans."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does Flocci Calendar connect with Flocci Projects and Workspaces?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "You can turn Flocci Projects issue due dates into linked calendar focus blocks, push meeting follow-ups to tasks, and launch upcoming Calendar meetings directly from Flocci Workspaces."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #faf9f6;
+      --surface: #ffffff;
+      --surface-muted: #f3f1ec;
+      --ink: #111827;
+      --ink-muted: #4b5563;
+      --accent: #2563eb;
+      --accent-soft: #dbeafe;
+      --border: #e5e2dc;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+    }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 0 24px; }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 0;
+      flex-wrap: wrap;
+    }
+    .brand { font-weight: 700; font-size: 1.05rem; color: var(--ink); text-decoration: none; }
+    .nav-links { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+    .nav-links a { color: var(--ink-muted); text-decoration: none; font-size: 0.92rem; font-weight: 500; }
+    .nav-links a:hover { color: var(--ink); }
+    .btn {
+      display: inline-block;
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      text-decoration: none;
+    }
+    .btn-primary { background: var(--accent); color: #ffffff !important; }
+    .btn-secondary { background: var(--surface); color: var(--ink); border: 1px solid var(--border); }
+    .hero { padding: 48px 0 32px; }
+    .badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    h1 { font-size: clamp(2rem, 4vw, 2.8rem); line-height: 1.15; margin: 0 0 14px; letter-spacing: -0.02em; }
+    .lead { font-size: 1.15rem; color: var(--ink-muted); max-width: 720px; margin: 0 0 24px; }
+    .cta-row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 28px; }
+    .media-frame {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      margin: 24px 0;
+    }
+    .media-frame img { display: block; width: 100%; height: auto; }
+    section { padding: 36px 0; border-top: 1px solid var(--border); }
+    h2 { font-size: 1.6rem; margin: 0 0 16px; letter-spacing: -0.01em; }
+    h3 { font-size: 1.12rem; margin: 20px 0 8px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+    }
+    .card h3 { margin-top: 0; }
+    .storyboard { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+    .before { background: #fef2f2; border-color: #fecaca; }
+    .after { background: #eff6ff; border-color: #bfdbfe; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      font-size: 0.94rem;
+    }
+    th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--border); }
+    th { background: var(--surface-muted); font-weight: 600; }
+    tr:last-child td { border-bottom: none; }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 40px;
+      color: var(--ink-muted);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="https://calendar.flocci.in">Flocci Calendar</a>
+      <nav class="nav-links">
+        <a href="#storyboard">A Day Inside</a>
+        <a href="#guide">Capabilities</a>
+        <a href="#ecosystem">Ecosystem</a>
+        <a href="#compare">Compare</a>
+        <a href="https://account.flocci.in/plans">Plans (Free)</a>
+        <a class="btn btn-primary" href="https://calendar.flocci.in">Open Calendar</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="hero">
+      <span class="badge">Google Calendar, Calendly &amp; Zoom Alternative</span>
+      <h1>Own the schedule. Keep the meeting moving.</h1>
+      <p class="lead">Plan across five calendar views, launch browser-based live rooms with zero-account guest links, and turn meeting transcripts into structured decisions and action items.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://calendar.flocci.in">Launch Flocci Calendar</a>
+        <a class="btn btn-secondary" href="https://account.flocci.in/plans">Free Plan &amp; Credits</a>
+        <a class="btn btn-secondary" href="https://flocci.in">Explore Flocci Suite</a>
+      </div>
+      <div class="media-frame">
+        <img src="cover.png" alt="Flocci Calendar cover banner">
+      </div>
+    </div>
+
+    <section id="storyboard">
+      <h2>A Day Inside Flocci Calendar</h2>
+      <div class="storyboard">
+        <div class="card before">
+          <h3>Before: Four Tabs for One Meeting</h3>
+          <p>You check Google Calendar for the slot, click a Zoom link that wants a client update, hunt in chat for the agenda doc, and open another tool for action items. External contractors miss updates, and decisions disappear once the call ends.</p>
+        </div>
+        <div class="card after">
+          <h3>After: One Event Container</h3>
+          <p>You plan your week across five views alongside linked Flocci Projects due-date blocks. At meeting time, you click Join on the event card to open a browser live room. External guests join with a link and zero signup. Afterward, Flocci Intelligence turns the transcript into decisions, action items, and risks attached to the event.</p>
+        </div>
+      </div>
+      <div class="media-frame">
+        <img src="hero.png" alt="Flocci Calendar workspace showcase">
+      </div>
+    </section>
+
+    <section id="guide">
+      <h2>Customer-Facing Functional Guide</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Five Calendar Views</h3>
+          <p>Switch cleanly between Day, Week, Month, Agenda, and Timeline views with five color-coded categories, reminders, and recurrence.</p>
+        </div>
+        <div class="card">
+          <h3>Browser Live Meeting Rooms</h3>
+          <p>Launch Flocci Connect rooms directly from any event card. External guests join with a share link and no account required.</p>
+        </div>
+        <div class="card">
+          <h3>Agenda, Chat &amp; Notes Attached</h3>
+          <p>Keep the agenda, live room chat, participant presence, and shared notes inside the event itself.</p>
+        </div>
+        <div class="card">
+          <h3>AI Meeting Intelligence</h3>
+          <p>Convert meeting transcripts or supplied text into structured summaries, key decisions, action items, and risks.</p>
+        </div>
+        <div class="card">
+          <h3>Cross-Org Person Invites</h3>
+          <p>Invitations reach a recipient's own calendar even across different organizations while preserving attendee-owned RSVPs.</p>
+        </div>
+        <div class="card">
+          <h3>Two-Way Project Blocks</h3>
+          <p>Turn Flocci Projects issue due dates into linked calendar focus blocks and carry unowned commitments to the next agenda.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="ecosystem">
+      <h2>The Flocci Ecosystem Perspective</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Sibling Products</h3>
+          <p>Connects natively with <strong>Flocci Projects</strong> (due-date blocks and follow-ups), <strong>Flocci Library</strong>, <strong>Flocci Notes</strong>, <strong>Flocci Infinity</strong>, and <strong>Flocci Workspaces</strong> (Meet launcher).</p>
+        </div>
+        <div class="card">
+          <h3>Flocci Graph &amp; Search</h3>
+          <p>Emits structured event and schedule signals into Flocci Graph so cross-app search and continuity work within strict access boundaries.</p>
+        </div>
+        <div class="card">
+          <h3>Flocci Intelligence</h3>
+          <p>Powers meeting transcript analysis and structured schedule planning without external third-party meeting bots.</p>
+        </div>
+        <div class="card">
+          <h3>Unified Account &amp; Plans</h3>
+          <p>Core scheduling is free. Metered credits apply only to AI recaps, live media, and outbound invite emails, with 1,000 starter credits and 500/mo free at <a href="https://account.flocci.in/plans">account.flocci.in/plans</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="compare">
+      <h2>Flocci Calendar vs Google Calendar &amp; Calendly</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Capability</th>
+            <th>Flocci Calendar</th>
+            <th>Google Calendar</th>
+            <th>Calendly</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Five Planning Views</td>
+            <td>Day, Week, Month, Agenda, Timeline</td>
+            <td>Day, Week, Month, Schedule</td>
+            <td>Booking links only</td>
+          </tr>
+          <tr>
+            <td>Browser Live Rooms</td>
+            <td>Built-in with zero-account guest links</td>
+            <td>External Meet/Zoom link</td>
+            <td>External integration required</td>
+          </tr>
+          <tr>
+            <td>Agenda, Chat &amp; Decisions</td>
+            <td>Attached to the event</td>
+            <td>Plain description only</td>
+            <td>Intake questions only</td>
+          </tr>
+          <tr>
+            <td>AI Meeting Recaps</td>
+            <td>Built-in summaries, decisions &amp; risks</td>
+            <td>Paid add-on tiers</td>
+            <td>Not included</td>
+          </tr>
+          <tr>
+            <td>Project Due-Date Sync</td>
+            <td>Native two-way Flocci Projects blocks</td>
+            <td>Manual copy-paste</td>
+            <td>Not included</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="faq">
+      <h2>Frequently Asked Questions</h2>
+      <h3>Do external guests need a Flocci account to join a call?</h3>
+      <p>No. External attendees receive a direct share link and join the browser-based live room with no signup or software download.</p>
+      <h3>What is free vs metered?</h3>
+      <p>Core scheduling, five calendar views, and event management are free. Metered Flocci credits apply only to AI meeting intelligence, live meeting media, and outbound invitation emails.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p><strong>Powered by Flocci</strong> | &copy; 2026 Flocci Technologies | <a href="https://flocci.in">flocci.in</a> | <a href="https://calendar.flocci.in">calendar.flocci.in</a></p>
+    </div>
+  </footer>
+</body>
+</html>
